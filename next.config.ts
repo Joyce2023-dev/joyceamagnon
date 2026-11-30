@@ -23,13 +23,29 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  output: 'export', // Génère le site statique dans le dossier 'out'
+  // --- Configuration pour GitHub Pages ---
+  output: 'export', // Génère le dossier 'out' pour le statique
+  basePath: '/joyceamagnon', // Nom de votre dépôt
+  assetPrefix: '/joyceamagnon/', // Pour que les fichiers CSS/JS soient bien trouvés
   images: {
-    unoptimized: true, // Nécessaire car l'optimisation d'images ne fonctionne pas en statique
+    unoptimized: true, // Obligatoire pour l'export statique
   },
-  basePath: '/joyceamagnon', // Le nom de votre dépôt GitHub
-  assetPrefix: '/joyceamagnon/', // Pour que les assets (CSS, JS) se chargent correctement
-  trailingSlash: true, // Recommandé pour éviter les erreurs 404 sur les sous-pages
+  trailingSlash: true, // Évite les erreurs 404 sur les sous-pages
+
+  // --- Configuration d'origine (Tailwind & Next.js 16) ---
+  experimental: {
+    agentFeedback: true,
+  },
+  cacheComponents: true,
+  partialPrefetching: true,
+  turbopack: {
+    rules: {
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+        as: "*.css",
+      },
+    },
+  },
 };
 
 export default nextConfig;
