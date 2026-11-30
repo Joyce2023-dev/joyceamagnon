@@ -1,13 +1,15 @@
 {
   "name": "portfolio",
   "version": "0.1.0",
-   "homepage": "https://VOTRE_NOM_UTILISATEUR.github.io/NOM_DU_DEPOT",
+  "homepage": "https://Joyce2023-dev.github.io/joyceamagnon",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "predeploy": "npm run build",
+    "deploy": "next build && gh-pages -d out"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
@@ -32,6 +34,7 @@
     "@types/three": "^0.187.0",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "gh-pages": "^6.3.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   }
