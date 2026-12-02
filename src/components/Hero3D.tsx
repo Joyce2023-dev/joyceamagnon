@@ -1,13 +1,16 @@
 "use client";
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
+// import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { asset } from "@/lib/asset";
 
 const GOLD = 0xc8963e;
 const BLUE = 0x4c8fe6;
 
 /** Scène 3D temps réel au rendu « Blender » : portrait flottant, formes en orbite, particules. */
-export function Hero3D({ photo = "/images/portrait.jpg" }: { photo?: string }) {
+export function Hero3D({ photo = asset("/images/portrait.jpg") }: { photo?: string }) {
   const host = useRef<HTMLDivElement>(null);
 
   useEffect(() => {

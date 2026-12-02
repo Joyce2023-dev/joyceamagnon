@@ -1,5 +1,6 @@
 import { Home, User, GraduationCap, Sparkles, Briefcase, Rocket, Mail, type LucideIcon } from "lucide-react";
 import type { Copy } from "./content";
+import { asset } from "./asset";
 
 export const SECTIONS: { id: string; key: keyof Copy["nav"]; icon: LucideIcon }[] = [
   { id: "accueil", key: "home", icon: Home },
@@ -13,8 +14,8 @@ export const SECTIONS: { id: string; key: keyof Copy["nav"]; icon: LucideIcon }[
 
 /** Emplacements des animations Blender (mp4). Déposez les fichiers dans /public/videos. */
 export const VIDEOS = {
-  hero: "/videos/hero.mp4",
-  roots: "/videos/roots.mp4",
-  formation: "/videos/formation.mp4",
-  future: "/videos/future.mp4",
+  hero: asset("/videos/hero.mp4"),
+  roots: asset("/videos/roots.mp4"),
+  formation: asset("/videos/formation.mp4"),
+  future: asset("/videos/future.mp4"),
 } as const;
